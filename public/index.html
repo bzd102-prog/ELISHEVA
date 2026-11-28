@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="__HTML_LANG__" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<script>window.SITE_LANG='__ROUTE_LANG__';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>__OG_TITLE__</title>
 <meta property="og:type" content="website">
@@ -451,9 +452,19 @@ __OG_IMAGE_TAGS__
   .side-phrase .slide.active{ opacity: 1; }
 
   @media (prefers-reduced-motion: reduce){ .side-photo .slide, .side-phrase .slide{ transition: none; } }
+
+  .lang-toggle{
+    position: fixed; top: 16px; left: 16px; z-index: 40;
+    background: rgba(255,255,255,0.92); color: #2a2230; border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 700;
+    cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.18); font-family: inherit;
+  }
+  .lang-toggle:hover{ filter: brightness(0.97); }
 </style>
 </head>
 <body>
+
+<button id="langToggle" type="button" class="lang-toggle" aria-label="Switch language">English</button>
 
 <div class="footpath left" aria-hidden="true"></div>
 <div class="footpath right" aria-hidden="true"></div>
@@ -471,9 +482,9 @@ __OG_IMAGE_TAGS__
   <div class="hero-photo" id="heroPhoto">
     <span class="monogram">א</span>
   </div>
-  <span class="kicker">מגייסים ביחד</span>
-  <h1>כל תרומה היא <em>עוד צעד</em> בדרך של אלישבע</h1>
-  <p>מגייסים לרכישת מכשיר שיאפשר לה לעמוד וללכת מחדש</p>
+  <span class="kicker" data-i18n="kicker">מגייסים ביחד</span>
+  <h1 id="heroH1">כל תרומה היא <em>עוד צעד</em> בדרך של אלישבע</h1>
+  <p data-i18n="heroIntro">מגייסים לרכישת מכשיר שיאפשר לה לעמוד וללכת מחדש</p>
 </header>
 
 <main>
@@ -484,11 +495,11 @@ __OG_IMAGE_TAGS__
 
   <section>
     <div class="wrap">
-      <div class="step-head"><span class="step-dot"></span><h2>הסיפור בוידאו</h2></div>
+      <div class="step-head"><span class="step-dot"></span><h2 data-i18n="videoTitle">הסיפור בוידאו</h2></div>
       <div class="video-frame" id="videoFrame">
         <div class="img-placeholder" style="width:100%;height:100%;border-radius:0;border:none;background:#141018;color:#cbb9c4;">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-          <span>הסרטון יתעדכן בקרוב</span>
+          <span data-i18n="videoComingSoon">הסרטון יתעדכן בקרוב</span>
         </div>
       </div>
     </div>
@@ -496,7 +507,7 @@ __OG_IMAGE_TAGS__
 
   <section class="story-section">
     <div class="wrap">
-      <div class="step-head"><span class="step-dot"></span><h2>הסיפור של אלישבע</h2></div>
+      <div class="step-head"><span class="step-dot"></span><h2 data-i18n="storyTitle">הסיפור של אלישבע</h2></div>
       <div class="story-wrap no-photo" id="storyWrap">
         <div class="story-photo-frame">
           <img id="storyPhoto" alt="תמונה של אלישבע">
@@ -504,7 +515,7 @@ __OG_IMAGE_TAGS__
         </div>
         <div class="story-text">
           <p id="storyParagraph"></p>
-          <div class="device-note"><b>המכשיר שיכול לשנות הכול:</b> <span id="deviceNote"></span></div>
+          <div class="device-note"><b data-i18n="deviceLabel">המכשיר שיכול לשנות הכול:</b> <span id="deviceNote"></span></div>
           <div class="quote-block" id="quoteBlock">
             <blockquote id="quoteText"></blockquote>
             <cite id="quoteCite"></cite>
@@ -519,14 +530,14 @@ __OG_IMAGE_TAGS__
 
   <section>
     <div class="wrap">
-      <div class="step-head"><span class="step-dot"></span><h2>היעד שלנו</h2></div>
+      <div class="step-head"><span class="step-dot"></span><h2 data-i18n="goalTitle">היעד שלנו</h2></div>
       <div class="scatter-wrap c-gold" id="scatterWrap3">
         <div class="polaroid"><div class="img-placeholder" id="scatterImg3"></div></div>
       </div>
       <div class="goal-card">
         <div class="goal-figures">
-          <span><span class="label">נאסף עד כה</span><span class="value" id="raisedAmount">0 ₪</span></span>
-          <span style="text-align:left"><span class="label">היעד</span><span class="value target" id="goalAmount">0 ₪</span></span>
+          <span><span class="label" data-i18n="raisedLabel">נאסף עד כה</span><span class="value" id="raisedAmount">0 ₪</span></span>
+          <span style="text-align:left"><span class="label" data-i18n="goalLabel">היעד</span><span class="value target" id="goalAmount">0 ₪</span></span>
         </div>
         <div class="steps-track">
           <div class="fill" id="progressFill"></div>
@@ -534,62 +545,76 @@ __OG_IMAGE_TAGS__
             <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 110 8 4 4 0 010-8zm0 10c4 0 8 2 8 5v3H4v-3c0-3 4-5 8-5z"/></svg>
           </div>
         </div>
-        <p class="goal-percent">הושג <b id="progressPercent">0%</b> מהיעד</p>
+        <p class="goal-percent"><span data-i18n="goalPercentPrefix">הושג</span> <b id="progressPercent">0%</b> <span data-i18n="goalPercentSuffix">מהיעד</span></p>
       </div>
+    </div>
+  </section>
+
+  <section id="updatesSection" style="display:none;">
+    <div class="wrap">
+      <div class="step-head"><span class="step-dot"></span><h2 data-i18n="updatesTitle">עדכונים</h2></div>
+      <div class="updates-list" id="updatesList"></div>
+    </div>
+  </section>
+
+  <section id="recentDonationsSection" style="display:none;">
+    <div class="wrap">
+      <div class="step-head"><span class="step-dot"></span><h2 data-i18n="recentDonationsTitle">תרומות אחרונות</h2></div>
+      <div class="donations-feed" id="donationsFeed"></div>
     </div>
   </section>
 
   <section id="donate">
     <div class="wrap">
-      <div class="step-head"><span class="step-dot"></span><h2>איך אפשר לעזור</h2></div>
+      <div class="step-head"><span class="step-dot"></span><h2 data-i18n="donateTitle">איך אפשר לעזור</h2></div>
 
       <div class="scatter-wrap c-teal" id="scatterWrap4">
         <div class="polaroid"><div class="img-placeholder" id="scatterImg4"></div></div>
       </div>
 
       <div class="whatsapp-share">
-        <p>אי אפשר לתרום כרגע? שיתוף העמוד עוזר בדיוק כמו תרומה</p>
+        <p data-i18n="whatsappShareText">אי אפשר לתרום כרגע? שיתוף העמוד עוזר בדיוק כמו תרומה</p>
         <a id="whatsappBtn" href="#" target="_blank" rel="noopener">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.6 14.2c-.2.6-1.4 1.2-2 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.4-5-4.6-.2-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.2.5.7 1.7.7 1.8.1.2.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.3-.5.5-.2.2-.4.3-.2.6.2.4 1 1.4 2.2 2.3 1.5 1.1 1.9 1.2 2.1 1.3.2.1.4.1.5-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.6.8 1.9.9.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg>
-          <span>שיתוף בוואטסאפ</span>
+          <span data-i18n="whatsappShareBtn">שיתוף בוואטסאפ</span>
         </a>
       </div>
 
       <div class="donate-grid">
 
         <div class="donate-card">
-          <div class="badge">ב</div>
-          <h3>ביט</h3>
+          <div class="badge" data-i18n="bitBadge">ב</div>
+          <h3 data-i18n="bitTitle">ביט</h3>
           <img class="qr-code" id="bitQr" alt="קוד QR לתשלום בביט" style="display:none;">
-          <a id="bitPayLink" class="join-group-btn" href="#" target="_blank" rel="noopener" style="display:none;">תרומה ישירה בביט</a>
+          <a id="bitPayLink" class="join-group-btn" href="#" target="_blank" rel="noopener" style="display:none;" data-i18n="bitPayBtn">תרומה ישירה בביט</a>
           <div class="detail" id="bitDetail">—</div>
-          <button type="button" class="copy-btn" id="bitCopy">העתקת המספר</button>
-          <p class="note">לתרומה דרך אפליקציית ביט</p>
+          <button type="button" class="copy-btn" id="bitCopy" data-i18n="copyNumber">העתקת המספר</button>
+          <p class="note" data-i18n="bitNote">לתרומה דרך אפליקציית ביט</p>
         </div>
 
         <div class="donate-card card-paybox">
-          <div class="badge badge-paybox">פ</div>
-          <h3>פייבוקס</h3>
+          <div class="badge badge-paybox" data-i18n="payboxBadge">פ</div>
+          <h3 data-i18n="payboxTitle">פייבוקס</h3>
           <img class="qr-code" id="payboxQr" alt="קוד QR לתשלום בפייבוקס" style="display:none;">
-          <a id="payboxJoinLink" class="join-group-btn" href="#" target="_blank" rel="noopener" style="display:none;">הצטרפות לקבוצה ותרומה</a>
+          <a id="payboxJoinLink" class="join-group-btn" href="#" target="_blank" rel="noopener" style="display:none;" data-i18n="payboxJoinBtn">הצטרפות לקבוצה ותרומה</a>
           <div class="detail" id="payboxDetail">—</div>
-          <button type="button" class="copy-btn" id="payboxCopy">העתקת המספר</button>
-          <p class="note">לתרומה דרך אפליקציית פייבוקס</p>
+          <button type="button" class="copy-btn" id="payboxCopy" data-i18n="copyNumber">העתקת המספר</button>
+          <p class="note" data-i18n="payboxNote">לתרומה דרך אפליקציית פייבוקס</p>
         </div>
 
         <div class="donate-card card-bank">
-          <div class="badge badge-bank">בנק</div>
-          <h3>העברה בנקאית</h3>
+          <div class="badge badge-bank" data-i18n="bankBadge">בנק</div>
+          <h3 data-i18n="bankTitle">העברה בנקאית</h3>
           <div class="detail" id="bankDetail">—</div>
-          <button type="button" class="copy-btn" id="bankCopy">העתקת הפרטים</button>
-          <p class="note">לתרומה בהעברה בנקאית ישירה</p>
+          <button type="button" class="copy-btn" id="bankCopy" data-i18n="copyDetails">העתקת הפרטים</button>
+          <p class="note" data-i18n="bankNote">לתרומה בהעברה בנקאית ישירה</p>
         </div>
 
         <div class="donate-card card-credit" id="creditCardCard" style="display:none;">
           <div class="badge badge-credit">💳</div>
-          <h3>אמצעי תשלום נוספים</h3>
-          <a id="creditCardLinkBtn" class="join-group-btn" href="#" target="_blank" rel="noopener">תרומה באשראי ואמצעים נוספים</a>
-          <p class="note">כרטיס אשראי, Apple Pay ועוד</p>
+          <h3 data-i18n="creditTitle">אמצעי תשלום נוספים</h3>
+          <a id="creditCardLinkBtn" class="join-group-btn" href="#" target="_blank" rel="noopener" data-i18n="creditBtn">תרומה באשראי ואמצעים נוספים</a>
+          <p class="note" data-i18n="creditNote">כרטיס אשראי, Apple Pay ועוד</p>
         </div>
 
       </div>
@@ -599,7 +624,7 @@ __OG_IMAGE_TAGS__
 </main>
 
 <div class="contact-block" id="contactBlock" style="display:none;">
-  <p>יש לכם שאלות? פנו אלינו</p>
+  <p data-i18n="contactQuestion">יש לכם שאלות? פנו אלינו</p>
   <div class="contact-links" id="contactLinks"></div>
 </div>
 
@@ -607,40 +632,144 @@ __OG_IMAGE_TAGS__
   <div class="scatter-wrap c-clay2" id="scatterWrap5">
     <div class="polaroid"><div class="img-placeholder" id="scatterImg5"></div></div>
   </div>
-  <div class="thanks">תודה על כל תרומה ועל כל תפילה</div>
-  <div>כל שקל מקרב את אלישבע צעד אחד נוסף לעצמאות</div>
+  <div class="thanks" data-i18n="footerThanks">תודה על כל תרומה ועל כל תפילה</div>
+  <div data-i18n="footerLine2">כל שקל מקרב את אלישבע צעד אחד נוסף לעצמאות</div>
 </footer>
 
-<a href="#donate" class="desktop-donate-cta">לתרומה עכשיו</a>
-<div class="mobile-donate-bar"><a href="#donate">לתרומה עכשיו</a></div>
+<a href="#donate" class="desktop-donate-cta" data-i18n="donateNow">לתרומה עכשיו</a>
+<div class="mobile-donate-bar"><a href="#donate" data-i18n="donateNow">לתרומה עכשיו</a></div>
 
 <div class="floating-whatsapp-wrap" id="whatsappWrap">
   <a id="floatingWhatsapp" class="floating-whatsapp" href="#" target="_blank" rel="noopener" aria-label="שלחו לנו הודעה בוואטסאפ">
     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.6 14.2c-.2.6-1.4 1.2-2 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.4-5-4.6-.2-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.2.5.7 1.7.7 1.8.1.2.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.3-.5.5-.2.2-.4.3-.2.6.2.4 1 1.4 2.2 2.3 1.5 1.1 1.9 1.2 2.1 1.3.2.1.4.1.5-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.6.8 1.9.9.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg>
   </a>
-  <span class="floating-whatsapp-label">יש לכם שאלות? פנו אלינו</span>
+  <span class="floating-whatsapp-label" data-i18n="contactQuestion">יש לכם שאלות? פנו אלינו</span>
 </div>
 
 <script>
   const cameraIcon = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>';
 
+  const STRINGS = {
+    he: {
+      kicker: 'מגייסים ביחד',
+      heroIntro: 'מגייסים לרכישת מכשיר שיאפשר לה לעמוד וללכת מחדש',
+      videoTitle: 'הסיפור בוידאו',
+      videoComingSoon: 'הסרטון יתעדכן בקרוב',
+      storyTitle: 'הסיפור של אלישבע',
+      deviceLabel: 'המכשיר שיכול לשנות הכול:',
+      goalTitle: 'היעד שלנו',
+      raisedLabel: 'נאסף עד כה',
+      goalLabel: 'היעד',
+      goalPercentPrefix: 'הושג',
+      goalPercentSuffix: 'מהיעד',
+      donateTitle: 'איך אפשר לעזור',
+      whatsappShareText: 'אי אפשר לתרום כרגע? שיתוף העמוד עוזר בדיוק כמו תרומה',
+      whatsappShareBtn: 'שיתוף בוואטסאפ',
+      bitTitle: 'ביט',
+      bitBadge: 'ב',
+      bitPayBtn: 'תרומה ישירה בביט',
+      bitNote: 'לתרומה דרך אפליקציית ביט',
+      copyNumber: 'העתקת המספר',
+      payboxTitle: 'פייבוקס',
+      payboxBadge: 'פ',
+      payboxJoinBtn: 'הצטרפות לקבוצה ותרומה',
+      payboxNote: 'לתרומה דרך אפליקציית פייבוקס',
+      bankBadge: 'בנק',
+      bankTitle: 'העברה בנקאית',
+      copyDetails: 'העתקת הפרטים',
+      bankNote: 'לתרומה בהעברה בנקאית ישירה',
+      bankLabel: 'בנק',
+      branchLabel: 'סניף',
+      accountLabel: 'חשבון',
+      creditTitle: 'אמצעי תשלום נוספים',
+      creditBtn: 'תרומה באשראי ואמצעים נוספים',
+      creditNote: 'כרטיס אשראי, Apple Pay ועוד',
+      contactQuestion: 'יש לכם שאלות? פנו אלינו',
+      footerThanks: 'תודה על כל תרומה ועל כל תפילה',
+      footerLine2: 'כל שקל מקרב את אלישבע צעד אחד נוסף לעצמאות',
+      donateNow: 'לתרומה עכשיו',
+      updatesTitle: 'עדכונים',
+      recentDonationsTitle: 'תרומות אחרונות',
+      videoIframeTitle: 'הסיפור של אלישבע',
+      elishevaPhotoAlt: 'תמונה של אלישבע',
+      bitQrAlt: 'קוד QR לתשלום בביט',
+      payboxQrAlt: 'קוד QR לתשלום בפייבוקס',
+      waShareMessage: 'בואו נעזור לאלישבע לעמוד על הרגליים מחדש 💗',
+      copiedFeedback: 'הועתק!',
+      waAriaLabel: 'שלחו לנו הודעה בוואטסאפ',
+      langToggleLabel: 'English',
+      pageTitle: 'עוזרים לאלישבע לעמוד על הרגליים'
+    },
+    en: {
+      kicker: 'Raising Together',
+      heroIntro: 'Raising funds for a device that will help her stand and walk again',
+      videoTitle: 'The Story on Video',
+      videoComingSoon: 'English video coming soon',
+      storyTitle: 'Elisheva\'s Story',
+      deviceLabel: 'The device that can change everything:',
+      goalTitle: 'Our Goal',
+      raisedLabel: 'Raised so far',
+      goalLabel: 'Goal',
+      goalPercentPrefix: '',
+      goalPercentSuffix: 'of the goal reached',
+      donateTitle: 'How You Can Help',
+      whatsappShareText: 'Can\'t donate right now? Sharing this page helps just as much',
+      whatsappShareBtn: 'Share on WhatsApp',
+      bitTitle: 'Bit',
+      bitBadge: 'B',
+      bitPayBtn: 'Donate directly via Bit',
+      bitNote: 'Donate through the Bit app',
+      copyNumber: 'Copy number',
+      payboxTitle: 'PayBox',
+      payboxBadge: 'P',
+      payboxJoinBtn: 'Join the group & donate',
+      payboxNote: 'Donate through the PayBox app',
+      bankBadge: 'Bank',
+      bankTitle: 'Bank Transfer',
+      copyDetails: 'Copy details',
+      bankNote: 'For direct bank transfer donations',
+      bankLabel: 'Bank',
+      branchLabel: 'Branch',
+      accountLabel: 'Account',
+      creditTitle: 'Other Payment Methods',
+      creditBtn: 'Donate by credit card & more',
+      creditNote: 'Credit card, Apple Pay & more',
+      contactQuestion: 'Have questions? Reach out to us',
+      footerThanks: 'Thank you for every donation and every prayer',
+      footerLine2: 'Every shekel brings Elisheva one step closer to independence',
+      donateNow: 'Donate now',
+      updatesTitle: 'Updates',
+      recentDonationsTitle: 'Recent Donations',
+      videoIframeTitle: 'Elisheva\'s Story',
+      elishevaPhotoAlt: 'Photo of Elisheva',
+      bitQrAlt: 'QR code for Bit payment',
+      payboxQrAlt: 'QR code for PayBox payment',
+      waShareMessage: 'Let\'s help Elisheva stand on her feet again 💗',
+      copiedFeedback: 'Copied!',
+      waAriaLabel: 'Send us a WhatsApp message',
+      langToggleLabel: 'עברית',
+      pageTitle: 'Helping Elisheva Stand on Her Feet Again'
+    }
+  };
+
+  function t(lang, key){
+    return (STRINGS[lang] && STRINGS[lang][key] !== undefined) ? STRINGS[lang][key] : (STRINGS.he[key] || '');
+  }
+
   function escapeHtml(str){
     return (str || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
 
-  const waMessage = 'בואו נעזור לאלישבע לעמוד על הרגליים מחדש 💗\n' + location.origin;
-  document.getElementById('whatsappBtn').href = 'https://wa.me/?text=' + encodeURIComponent(waMessage);
-
-  function setupCopyButton(btn, text){
+  function setupCopyButton(btn, text, lang){
     if(!btn) return;
-    btn.addEventListener('click', () => {
+    const defaultLabel = t(lang, btn.dataset.i18nKey || '') || btn.textContent;
+    btn.onclick = () => {
       navigator.clipboard.writeText(text || '').then(() => {
-        const original = btn.textContent;
-        btn.textContent = 'הועתק!';
+        btn.textContent = t(lang, 'copiedFeedback');
         btn.classList.add('copied');
-        setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 1800);
+        setTimeout(() => { btn.textContent = defaultLabel; btn.classList.remove('copied'); }, 1800);
       });
-    });
+    };
   }
 
   function buildSlides(container, items, renderItem, startIndex){
@@ -650,13 +779,20 @@ __OG_IMAGE_TAGS__
     ).join('');
   }
 
+  const rotationIntervals = {};
   function startRotation(container, count){
-    if(!container || count < 2) return;
+    if(!container) return;
+    if (rotationIntervals[container.id]) {
+      clearInterval(rotationIntervals[container.id]);
+      delete rotationIntervals[container.id];
+    }
+    if (count < 2) return;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) return;
     let index = 0;
-    setInterval(() => {
+    rotationIntervals[container.id] = setInterval(() => {
       const slides = container.querySelectorAll('.slide');
+      if (!slides.length) return;
       slides[index].classList.remove('active');
       setTimeout(() => {
         index = (index + 1) % slides.length;
@@ -665,31 +801,76 @@ __OG_IMAGE_TAGS__
     }, 4200 + Math.random() * 600);
   }
 
-  function galleryItemMarkup(item, fallbackLabel){
+  function galleryItemMarkup(item, fallbackLabel, lang){
+    const caption = item ? ((lang === 'en' && item.captionEn) ? item.captionEn : item.caption) : '';
     if (item && item.file) {
-      return '<img src="' + item.file + '" alt="' + (item.caption || fallbackLabel) + '">';
+      return '<img src="' + item.file + '" alt="' + (caption || fallbackLabel) + '">';
     }
-    return cameraIcon + '<span>' + (item && item.caption ? item.caption : fallbackLabel) + '</span>';
+    return cameraIcon + '<span>' + (caption || fallbackLabel) + '</span>';
   }
 
-  fetch('/api/content').then(r => r.json()).then(data => {
-    document.getElementById('storyParagraph').textContent = data.story.paragraph;
-    document.getElementById('deviceNote').textContent = data.story.deviceNote;
-    if (data.story.quote) {
-      document.getElementById('quoteText').textContent = data.story.quote;
-      document.getElementById('quoteCite').textContent = data.story.quoteCite ? ('— ' + data.story.quoteCite) : '';
-      document.getElementById('quoteBlock').style.display = 'block';
+  function videoPlaceholderHtml(lang){
+    return '<div class="img-placeholder" style="width:100%;height:100%;border-radius:0;border:none;background:#141018;color:#cbb9c4;">' +
+      '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
+      '<span>' + escapeHtml(t(lang, 'videoComingSoon')) + '</span>' +
+    '</div>';
+  }
+
+  let siteData = null;
+  let currentLang = (window.SITE_LANG === 'en') ? 'en' : (localStorage.getItem('siteLang') || 'he');
+  let goalAnimated = false;
+
+  function renderPage(lang){
+    if (!siteData) return;
+    const data = siteData;
+
+    document.documentElement.lang = lang;
+    document.title = t(lang, 'pageTitle');
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      el.dataset.i18nKey = key;
+      el.textContent = t(lang, key);
+    });
+
+    document.getElementById('heroH1').innerHTML = lang === 'en'
+      ? 'Every donation is <em>one more step</em> on Elisheva\'s journey'
+      : 'כל תרומה היא <em>עוד צעד</em> בדרך של אלישבע';
+
+    const langToggle = document.getElementById('langToggle');
+    langToggle.textContent = t(lang, 'langToggleLabel');
+
+    const waMessage = t(lang, 'waShareMessage') + '\n' + location.origin;
+    document.getElementById('whatsappBtn').href = 'https://wa.me/?text=' + encodeURIComponent(waMessage);
+
+    const story = data.story;
+    document.getElementById('storyParagraph').textContent =
+      (lang === 'en' && story.paragraphEn) ? story.paragraphEn : story.paragraph;
+    document.getElementById('deviceNote').textContent =
+      (lang === 'en' && story.deviceNoteEn) ? story.deviceNoteEn : story.deviceNote;
+    const quote = (lang === 'en' && story.quoteEn) ? story.quoteEn : story.quote;
+    const quoteCite = (lang === 'en' && story.quoteCiteEn) ? story.quoteCiteEn : story.quoteCite;
+    const quoteBlock = document.getElementById('quoteBlock');
+    if (quote) {
+      document.getElementById('quoteText').textContent = quote;
+      document.getElementById('quoteCite').textContent = quoteCite ? ('— ' + quoteCite) : '';
+      quoteBlock.style.display = 'block';
+    } else {
+      quoteBlock.style.display = 'none';
     }
 
+    const photoAlt = t(lang, 'elishevaPhotoAlt');
     const heroPhoto = document.getElementById('heroPhoto');
     if (data.heroPhoto) {
-      heroPhoto.innerHTML = '<img src="' + data.heroPhoto + '" alt="תמונה של אלישבע">';
+      heroPhoto.innerHTML = '<img src="' + data.heroPhoto + '" alt="' + escapeHtml(photoAlt) + '">';
     }
 
     const firstGalleryPhoto = data.gallery.find(item => item.file);
     const storyPhotoSrc = firstGalleryPhoto ? firstGalleryPhoto.file : data.heroPhoto;
     if (storyPhotoSrc) {
-      document.getElementById('storyPhoto').src = storyPhotoSrc;
+      const storyPhoto = document.getElementById('storyPhoto');
+      storyPhoto.src = storyPhotoSrc;
+      storyPhoto.alt = photoAlt;
       document.getElementById('storyWrap').classList.remove('no-photo');
     }
 
@@ -699,34 +880,44 @@ __OG_IMAGE_TAGS__
       const imgEl = document.getElementById('scatterImg' + num);
       const item = scatterCandidates[idx];
       if (item && wrap && imgEl) {
-        imgEl.innerHTML = galleryItemMarkup(item, '');
+        imgEl.innerHTML = galleryItemMarkup(item, '', lang);
         wrap.classList.add('visible');
       }
     });
 
     const videoFrame = document.getElementById('videoFrame');
-    if (data.video.type === 'youtube' && data.video.youtubeId) {
-      videoFrame.innerHTML = '<iframe src="https://www.youtube.com/embed/' + data.video.youtubeId + '" title="הסיפור של אלישבע" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-    } else if (data.video.type === 'file' && data.video.file) {
-      videoFrame.innerHTML = '<video src="' + data.video.file + '" controls></video>';
+    const vid = lang === 'en' ? data.videoEn : data.video;
+    if (vid && vid.type === 'youtube' && vid.youtubeId) {
+      videoFrame.innerHTML = '<iframe src="https://www.youtube.com/embed/' + vid.youtubeId + '" title="' + escapeHtml(t(lang, 'videoIframeTitle')) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    } else if (vid && vid.type === 'file' && vid.file) {
+      videoFrame.innerHTML = '<video src="' + vid.file + '" controls></video>';
+    } else {
+      videoFrame.innerHTML = videoPlaceholderHtml(lang);
     }
 
-    document.getElementById('raisedAmount').textContent = data.raised.toLocaleString('he-IL') + ' ₪';
-    document.getElementById('goalAmount').textContent = data.goal.toLocaleString('he-IL') + ' ₪';
+    const localeStr = lang === 'en' ? 'en-US' : 'he-IL';
+    document.getElementById('raisedAmount').textContent = data.raised.toLocaleString(localeStr) + ' ₪';
+    document.getElementById('goalAmount').textContent = data.goal.toLocaleString(localeStr) + ' ₪';
     const pct = Math.min(100, Math.round((data.raised / data.goal) * 100));
     document.getElementById('progressPercent').textContent = pct + '%';
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        document.getElementById('progressFill').style.width = pct + '%';
-        document.getElementById('progressMarker').style.right = pct + '%';
-      }, 200);
-    });
+    if (!goalAnimated) {
+      goalAnimated = true;
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          document.getElementById('progressFill').style.width = pct + '%';
+          document.getElementById('progressMarker').style.right = pct + '%';
+        }, 200);
+      });
+    } else {
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressMarker').style.right = pct + '%';
+    }
 
     document.getElementById('bitDetail').textContent = data.donate.bit;
-    setupCopyButton(document.getElementById('bitCopy'), data.donate.bit);
+    setupCopyButton(document.getElementById('bitCopy'), data.donate.bit, lang);
     if (data.donate.bitQr) {
       const bitQrEl = document.getElementById('bitQr');
-      bitQrEl.src = data.donate.bitQr; bitQrEl.style.display = 'block';
+      bitQrEl.src = data.donate.bitQr; bitQrEl.alt = t(lang, 'bitQrAlt'); bitQrEl.style.display = 'block';
     }
     if (data.donate.bitLink) {
       const bitLinkEl = document.getElementById('bitPayLink');
@@ -736,7 +927,7 @@ __OG_IMAGE_TAGS__
 
     if (data.donate.payboxQr) {
       const payboxQrEl = document.getElementById('payboxQr');
-      payboxQrEl.src = data.donate.payboxQr; payboxQrEl.style.display = 'block';
+      payboxQrEl.src = data.donate.payboxQr; payboxQrEl.alt = t(lang, 'payboxQrAlt'); payboxQrEl.style.display = 'block';
     }
     if (data.donate.payboxLink) {
       const joinLink = document.getElementById('payboxJoinLink');
@@ -744,40 +935,32 @@ __OG_IMAGE_TAGS__
       joinLink.style.display = 'block';
     }
     document.getElementById('payboxDetail').textContent = data.donate.paybox;
-    setupCopyButton(document.getElementById('payboxCopy'), data.donate.paybox);
+    setupCopyButton(document.getElementById('payboxCopy'), data.donate.paybox, lang);
 
+    const updatesSection = document.getElementById('updatesSection');
     if (data.updates && data.updates.length > 0) {
-      const updatesSection = document.createElement('section');
-      updatesSection.innerHTML =
-        '<div class="wrap">' +
-          '<div class="step-head"><span class="step-dot"></span><h2>עדכונים</h2></div>' +
-          '<div class="updates-list">' +
-            data.updates.map((u, i) => {
-              const colors = ['clay', 'moss', 'gold', 'teal'];
-              const color = colors[i % 4];
-              return '<div class="update-item update-' + color + '">' +
-                '<div class="update-title">' + escapeHtml(u.title) + '</div>' +
-                (u.text ? '<div class="update-text">' + escapeHtml(u.text) + '</div>' : '') +
-              '</div>';
-            }).join('') +
-          '</div>' +
+      const colors = ['clay', 'moss', 'gold', 'teal'];
+      document.getElementById('updatesList').innerHTML = data.updates.map((u, i) => {
+        const color = colors[i % 4];
+        const title = (lang === 'en' && u.titleEn) ? u.titleEn : u.title;
+        const text = (lang === 'en' && u.textEn) ? u.textEn : u.text;
+        return '<div class="update-item update-' + color + '">' +
+          '<div class="update-title">' + escapeHtml(title) + '</div>' +
+          (text ? '<div class="update-text">' + escapeHtml(text) + '</div>' : '') +
         '</div>';
-      const donateSectionForUpdates = document.getElementById('donate');
-      donateSectionForUpdates.parentNode.insertBefore(updatesSection, donateSectionForUpdates);
+      }).join('');
+      updatesSection.style.display = '';
+    } else {
+      updatesSection.style.display = 'none';
     }
 
-    if (data.recentDonations && data.recentDonations.length > 0) {
-      const section = document.createElement('section');
-      section.innerHTML =
-        '<div class="wrap">' +
-          '<div class="step-head"><span class="step-dot"></span><h2>תרומות אחרונות</h2></div>' +
-          '<div class="donations-feed" id="donationsFeed"></div>' +
-        '</div>';
-      const donateSection = document.getElementById('donate');
-      donateSection.parentNode.insertBefore(section, donateSection);
-
+    const recentDonationsSection = document.getElementById('recentDonationsSection');
+    const donationsForLang = (lang === 'en' && data.recentDonationsEn && data.recentDonationsEn.length > 0)
+      ? data.recentDonationsEn
+      : data.recentDonations;
+    if (donationsForLang && donationsForLang.length > 0) {
       const feed = document.getElementById('donationsFeed');
-      feed.innerHTML = data.recentDonations.map((d, i) => {
+      feed.innerHTML = donationsForLang.map((d, i) => {
         const name = escapeHtml(d.name);
         const initial = escapeHtml((d.name || '').trim().charAt(0) || '♥');
         const amount = d.amount ? '₪' + escapeHtml(String(d.amount)) : '';
@@ -787,10 +970,14 @@ __OG_IMAGE_TAGS__
           '<span class="donation-amount">' + amount + '</span>' +
         '</div>';
       }).join('');
-      startRotation(feed, data.recentDonations.length);
+      startRotation(feed, donationsForLang.length);
+      recentDonationsSection.style.display = '';
+    } else {
+      recentDonationsSection.style.display = 'none';
     }
 
     const contact = data.contact || {};
+    document.getElementById('floatingWhatsapp').setAttribute('aria-label', t(lang, 'waAriaLabel'));
     if (contact.whatsapp) {
       let digits = contact.whatsapp.replace(/[^0-9]/g, '');
       if (digits.startsWith('0')) digits = '972' + digits.slice(1);
@@ -809,9 +996,13 @@ __OG_IMAGE_TAGS__
       document.getElementById('contactBlock').style.display = 'block';
     }
 
-    const bankText = 'בנק: ' + data.donate.bankName + ' | סניף: ' + data.donate.bankBranch + ' | חשבון: ' + data.donate.bankAccount;
-    document.getElementById('bankDetail').innerHTML = 'בנק: ' + data.donate.bankName + '<br>סניף: ' + data.donate.bankBranch + '<br>חשבון: ' + data.donate.bankAccount;
-    setupCopyButton(document.getElementById('bankCopy'), bankText);
+    const bankName = (lang === 'en' && data.donate.bankNameEn) ? data.donate.bankNameEn : data.donate.bankName;
+    const bankBranch = (lang === 'en' && data.donate.bankBranchEn) ? data.donate.bankBranchEn : data.donate.bankBranch;
+    const bankLabel = t(lang, 'bankLabel'), branchLabel = t(lang, 'branchLabel'), accountLabel = t(lang, 'accountLabel');
+    const bankText = bankLabel + ': ' + bankName + ' | ' + branchLabel + ': ' + bankBranch + ' | ' + accountLabel + ': ' + data.donate.bankAccount;
+    document.getElementById('bankDetail').innerHTML =
+      bankLabel + ': ' + escapeHtml(bankName) + '<br>' + branchLabel + ': ' + escapeHtml(bankBranch) + '<br>' + accountLabel + ': ' + escapeHtml(data.donate.bankAccount);
+    setupCopyButton(document.getElementById('bankCopy'), bankText, lang);
 
     if (data.donate.creditCardLink) {
       document.getElementById('creditCardLinkBtn').href = data.donate.creditCardLink;
@@ -820,17 +1011,30 @@ __OG_IMAGE_TAGS__
 
     const photoLeft = document.getElementById('sidePhotoLeft');
     const photoRight = document.getElementById('sidePhotoRight');
-    buildSlides(photoLeft, data.gallery, (item) => galleryItemMarkup(item, ''), 0);
-    buildSlides(photoRight, data.gallery, (item) => galleryItemMarkup(item, ''), data.gallery.length > 2 ? 2 : 0);
+    buildSlides(photoLeft, data.gallery, (item) => galleryItemMarkup(item, '', lang), 0);
+    buildSlides(photoRight, data.gallery, (item) => galleryItemMarkup(item, '', lang), data.gallery.length > 2 ? 2 : 0);
     startRotation(photoLeft, data.gallery.length);
     startRotation(photoRight, data.gallery.length);
 
+    const phrasesForLang = (lang === 'en' && data.phrasesEn && data.phrasesEn.length > 0) ? data.phrasesEn : data.phrases;
     const phraseLeft = document.getElementById('sidePhraseLeft');
     const phraseRight = document.getElementById('sidePhraseRight');
-    buildSlides(phraseLeft, data.phrases, (p) => '<span>' + p + '</span>', 0);
-    buildSlides(phraseRight, data.phrases, (p) => '<span>' + p + '</span>', data.phrases.length > 3 ? 3 : 0);
-    startRotation(phraseLeft, data.phrases.length);
-    startRotation(phraseRight, data.phrases.length);
+    buildSlides(phraseLeft, phrasesForLang, (p) => '<span>' + p + '</span>', 0);
+    buildSlides(phraseRight, phrasesForLang, (p) => '<span>' + p + '</span>', phrasesForLang.length > 3 ? 3 : 0);
+    startRotation(phraseLeft, phrasesForLang.length);
+    startRotation(phraseRight, phrasesForLang.length);
+  }
+
+  document.getElementById('langToggle').addEventListener('click', () => {
+    currentLang = currentLang === 'he' ? 'en' : 'he';
+    localStorage.setItem('siteLang', currentLang);
+    renderPage(currentLang);
+  });
+
+  fetch('/api/content').then(r => r.json()).then(data => {
+    siteData = data;
+    renderPage(currentLang);
+    localStorage.setItem('siteLang', currentLang);
   });
 </script>
 

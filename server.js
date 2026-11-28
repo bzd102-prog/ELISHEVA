@@ -32,17 +32,31 @@ function readContent() {
   const content = readJson(CONTENT_PATH);
   if (!content.mediaLibrary) content.mediaLibrary = [];
   if (!content.recentDonations) content.recentDonations = [];
+  if (!content.recentDonationsEn) content.recentDonationsEn = [];
   if (!content.updates) content.updates = [];
   if (!content.contact) content.contact = { phone: '', whatsapp: '', email: '' };
   content.gallery = content.gallery || [];
   while (content.gallery.length < 6) {
     content.gallery.push({ file: '', caption: 'תמונה ' + (content.gallery.length + 1) });
   }
+  content.gallery.forEach(g => { if (g.captionEn === undefined) g.captionEn = ''; });
+  content.updates.forEach(u => {
+    if (u.titleEn === undefined) u.titleEn = '';
+    if (u.textEn === undefined) u.textEn = '';
+  });
+  if (content.story.paragraphEn === undefined) content.story.paragraphEn = '';
+  if (content.story.deviceNoteEn === undefined) content.story.deviceNoteEn = '';
+  if (content.story.quoteEn === undefined) content.story.quoteEn = '';
+  if (content.story.quoteCiteEn === undefined) content.story.quoteCiteEn = '';
+  if (!content.phrasesEn) content.phrasesEn = [];
+  if (!content.videoEn) content.videoEn = { type: 'none', youtubeId: '', file: '' };
   if (content.donate.bitQr === undefined) content.donate.bitQr = '';
   if (content.donate.payboxQr === undefined) content.donate.payboxQr = '';
   if (content.donate.payboxLink === undefined) content.donate.payboxLink = '';
   if (content.donate.bitLink === undefined) content.donate.bitLink = '';
   if (content.donate.creditCardLink === undefined) content.donate.creditCardLink = '';
+  if (content.donate.bankNameEn === undefined) content.donate.bankNameEn = '';
+  if (content.donate.bankBranchEn === undefined) content.donate.bankBranchEn = '';
   return content;
 }
 
@@ -148,9 +162,13 @@ function escapeHtmlAttr(str) {
 }
 
 const SITE_TITLE = 'עוזרים לאלישבע לעמוד על הרגליים';
+const SITE_TITLE_EN = 'Helping Elisheva Stand on Her Feet Again';
 
-function buildOgDescription(content) {
-  const text = (content.story.paragraph || '').replace(/\s+/g, ' ').trim();
+function buildOgDescription(content, lang) {
+  const raw = lang === 'en'
+    ? (content.story.paragraphEn || content.story.paragraph || '')
+    : (content.story.paragraph || '');
+  const text = raw.replace(/\s+/g, ' ').trim();
   return text.length > 155 ? text.slice(0, 155).trim() + '…' : text;
 }
 
@@ -165,14 +183,14 @@ app.use(session({
 }));
 app.use(express.urlencoded({ extended: true }));
 
-app.get('/', (req, res) => {
+function renderIndexForLang(req, res, lang) {
   const content = readContent();
   const heroImageUrl = mediaUrl(content.heroPhoto);
   const fullImageUrl = heroImageUrl ? `${req.protocol}://${req.get('host')}${heroImageUrl}` : '';
-  const fullPageUrl = `${req.protocol}://${req.get('host')}/`;
+  const fullPageUrl = `${req.protocol}://${req.get('host')}${lang === 'en' ? '/en' : '/'}`;
 
-  const ogTitle = escapeHtmlAttr(SITE_TITLE);
-  const ogDescription = escapeHtmlAttr(buildOgDescription(content));
+  const ogTitle = escapeHtmlAttr(lang === 'en' ? SITE_TITLE_EN : SITE_TITLE);
+  const ogDescription = escapeHtmlAttr(buildOgDescription(content, lang));
   const ogImageTags = fullImageUrl
     ? `<meta property="og:image" content="${escapeHtmlAttr(fullImageUrl)}">\n<meta name="twitter:image" content="${escapeHtmlAttr(fullImageUrl)}">`
     : '';
@@ -182,10 +200,15 @@ app.get('/', (req, res) => {
     .replace(/__OG_TITLE__/g, ogTitle)
     .replace(/__OG_DESCRIPTION__/g, ogDescription)
     .replace(/__OG_URL__/g, escapeHtmlAttr(fullPageUrl))
-    .replace('__OG_IMAGE_TAGS__', ogImageTags);
+    .replace('__OG_IMAGE_TAGS__', ogImageTags)
+    .replace('__HTML_LANG__', lang)
+    .replace('__ROUTE_LANG__', lang);
 
   res.send(html);
-});
+}
+
+app.get('/', (req, res) => renderIndexForLang(req, res, 'he'));
+app.get('/en', (req, res) => renderIndexForLang(req, res, 'en'));
 
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -200,6 +223,7 @@ app.get('/api/content', (req, res) => {
   content.heroPhoto = mediaUrl(content.heroPhoto);
   content.gallery = content.gallery.map(item => ({ ...item, file: mediaUrl(item.file) }));
   content.video = { ...content.video, file: mediaUrl(content.video.file) };
+  content.videoEn = { ...content.videoEn, file: mediaUrl(content.videoEn.file) };
   content.donate = { ...content.donate, bitQr: mediaUrl(content.donate.bitQr), payboxQr: mediaUrl(content.donate.payboxQr) };
   delete content.mediaLibrary;
   res.json(content);
@@ -252,6 +276,7 @@ const uploadFields = upload.fields([
   { name: 'gallery5', maxCount: 1 },
   { name: 'gallery6', maxCount: 1 },
   { name: 'videoFile', maxCount: 1 },
+  { name: 'videoFileEn', maxCount: 1 },
   { name: 'bitQr', maxCount: 1 },
   { name: 'payboxQr', maxCount: 1 }
 ]);
@@ -291,6 +316,10 @@ app.post('/admin/save', requireAuth, uploadFields, async (req, res) => {
     content.story.deviceNote = body.deviceNote || '';
     content.story.quote = body.quote || '';
     content.story.quoteCite = body.quoteCite || '';
+    content.story.paragraphEn = body.paragraphEn || '';
+    content.story.deviceNoteEn = body.deviceNoteEn || '';
+    content.story.quoteEn = body.quoteEn || '';
+    content.story.quoteCiteEn = body.quoteCiteEn || '';
 
     if (files.heroPhoto) {
       content.heroPhoto = await storeUploadedFile(files.heroPhoto[0], 'hero', 'image');
@@ -307,7 +336,9 @@ app.post('/admin/save', requireAuth, uploadFields, async (req, res) => {
       const libraryKey = 'gallery' + i + 'Library';
       const removeKey = 'gallery' + i + 'Remove';
       const captionKey = 'gallery' + i + 'Caption';
+      const captionEnKey = 'gallery' + i + 'CaptionEn';
       content.gallery[idx].caption = body[captionKey] || ('תמונה ' + i);
+      content.gallery[idx].captionEn = body[captionEnKey] || '';
       if (files[fileKey]) {
         content.gallery[idx].file = await storeUploadedFile(files[fileKey][0], 'gallery-' + i, 'image');
         addToMediaLibrary(content, content.gallery[idx].file);
@@ -324,13 +355,31 @@ app.post('/admin/save', requireAuth, uploadFields, async (req, res) => {
       content.video.file = await storeUploadedFile(files.videoFile[0], 'video', 'video');
     }
 
+    content.videoEn = content.videoEn || { type: 'none', youtubeId: '', file: '' };
+    content.videoEn.type = body.videoTypeEn || 'none';
+    content.videoEn.youtubeId = body.youtubeIdEn || '';
+    if (files.videoFileEn) {
+      content.videoEn.file = await storeUploadedFile(files.videoFileEn[0], 'video-en', 'video');
+    }
+
     content.phrases = (body.phrases || '')
+      .split('\n')
+      .map(s => s.trim())
+      .filter(Boolean);
+    content.phrasesEn = (body.phrasesEn || '')
       .split('\n')
       .map(s => s.trim())
       .filter(Boolean);
 
     content.recentDonations = parseRecentDonations(body.recentDonations);
-    content.updates = parseUpdates(body.updates);
+    content.recentDonationsEn = parseRecentDonations(body.recentDonationsEn);
+
+    const updatesEnParsed = parseUpdates(body.updatesEn);
+    content.updates = parseUpdates(body.updates).map((u, i) => ({
+      ...u,
+      titleEn: (updatesEnParsed[i] && updatesEnParsed[i].title) || '',
+      textEn: (updatesEnParsed[i] && updatesEnParsed[i].text) || ''
+    }));
 
     content.donate.bit = body.bit || '';
     content.donate.bitLink = body.bitLink || '';
@@ -352,6 +401,8 @@ app.post('/admin/save', requireAuth, uploadFields, async (req, res) => {
     content.donate.bankName = body.bankName || '';
     content.donate.bankBranch = body.bankBranch || '';
     content.donate.bankAccount = body.bankAccount || '';
+    content.donate.bankNameEn = body.bankNameEn || '';
+    content.donate.bankBranchEn = body.bankBranchEn || '';
 
     content.contact = content.contact || {};
     content.contact.phone = body.contactPhone || '';

@@ -5,20 +5,26 @@
     "paragraph": "קוראים לי אלישבע דייוויס, אני בת 23 וגרה בירושלים. לפני 3 שנים נפלתי וקרעתי את חוט השדרה, ומאז אני משותקת מהחזה ומטה. ועכשיו, יש מכשיר רפואי מיוחד שיכול לשנות לי את החיים מקצה לקצה – מכשיר שעוזר לי לעמוד, לעשות כמה פסיעות, ומשפר בצורה קריטית את סיבולת הלב-ריאה שלי ואת הבריאות של הגוף.",
     "deviceNote": "המכשיר עולה 54,000 ₪ - סכום שאין לי יכולת לממן בעצמי. לכן פתחתי את הקמפיין הזה, ואני פונה אליכם מעומק הלב.",
     "quote": "כל תרומה שלכם, קטנה כגדולה, מקרבת אותי לעוד עמידה, לעוד נשימה טובה יותר, ולעוד צעד קטן של עצמאות.",
-    "quoteCite": "אלישבע דייוויס"
+    "quoteCite": "אלישבע דייוויס",
+    "paragraphEn": "",
+    "deviceNoteEn": "",
+    "quoteEn": "",
+    "quoteCiteEn": ""
   },
   "video": { "type": "none", "youtubeId": "", "file": "" },
+  "videoEn": { "type": "none", "youtubeId": "", "file": "" },
   "heroPhoto": "",
   "mediaLibrary": [],
   "recentDonations": [],
+  "recentDonationsEn": [],
   "updates": [],
   "gallery": [
-    { "file": "", "caption": "תמונה 1" },
-    { "file": "", "caption": "תמונה 2" },
-    { "file": "", "caption": "תמונה 3" },
-    { "file": "", "caption": "תמונה 4" },
-    { "file": "", "caption": "תמונה 5" },
-    { "file": "", "caption": "תמונה 6" }
+    { "file": "", "caption": "תמונה 1", "captionEn": "" },
+    { "file": "", "caption": "תמונה 2", "captionEn": "" },
+    { "file": "", "caption": "תמונה 3", "captionEn": "" },
+    { "file": "", "caption": "תמונה 4", "captionEn": "" },
+    { "file": "", "caption": "תמונה 5", "captionEn": "" },
+    { "file": "", "caption": "תמונה 6", "captionEn": "" }
   ],
   "phrases": [
     "עזרו לאלישבע לעמוד על הרגליים",
@@ -28,6 +34,7 @@
     "בואו נעמוד לצידה בדרך קדימה",
     "כוחכם וליבכם מניעים אותה קדימה"
   ],
+  "phrasesEn": [],
   "donate": {
     "bit": "050-000-0000",
     "bitLink": "",
@@ -38,7 +45,9 @@
     "creditCardLink": "",
     "bankName": "",
     "bankBranch": "",
-    "bankAccount": ""
+    "bankAccount": "",
+    "bankNameEn": "",
+    "bankBranchEn": ""
   },
   "contact": {
     "phone": "",

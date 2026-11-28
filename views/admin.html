@@ -104,6 +104,16 @@
       <input type="text" name="quote" id="f_quote">
       <label>מקור הציטוט</label>
       <input type="text" name="quoteCite" id="f_quoteCite">
+
+      <div class="hint" style="margin-top:16px;border-top:1px dashed var(--mist);padding-top:12px;">תרגום לאנגלית (מוצג כשמבקרים נכנסים לגרסה האנגלית של העמוד). אפשר להשאיר ריק בינתיים.</div>
+      <label>Story paragraph (English)</label>
+      <textarea name="paragraphEn" id="f_paragraphEn" dir="ltr" style="text-align:left;"></textarea>
+      <label>Device explanation (English)</label>
+      <textarea name="deviceNoteEn" id="f_deviceNoteEn" dir="ltr" style="text-align:left;"></textarea>
+      <label>Quote (English)</label>
+      <input type="text" name="quoteEn" id="f_quoteEn" dir="ltr" style="text-align:left;">
+      <label>Quote source (English)</label>
+      <input type="text" name="quoteCiteEn" id="f_quoteCiteEn" dir="ltr" style="text-align:left;">
     </fieldset>
 
     <fieldset>
@@ -138,12 +148,28 @@
       <div class="hint">מעתיקים מהקישור של יוטיוב את החלק שאחרי youtu.be/ או אחרי watch?v=</div>
       <label>העלאת קובץ וידאו (אם רלוונטי)</label>
       <input type="file" name="videoFile" accept="video/*">
+
+      <div class="hint" style="margin-top:16px;border-top:1px dashed var(--mist);padding-top:12px;">סרטון נפרד לגרסה האנגלית של העמוד (יוצג רק למי שנכנס לעמוד באנגלית). אם לא מועלה סרטון כאן, במקום זה יוצג "הסרטון יתעדכן בקרוב" באנגלית.</div>
+      <label>Video type (English version)</label>
+      <select name="videoTypeEn" id="f_videoTypeEn">
+        <option value="none">No video yet</option>
+        <option value="youtube">YouTube video</option>
+        <option value="file">Uploaded video file</option>
+      </select>
+      <label>YouTube video code (English)</label>
+      <input type="text" name="youtubeIdEn" id="f_youtubeIdEn" placeholder="e.g. dQw4w9WgXcQ" dir="ltr" style="text-align:left;">
+      <label>Upload video file (English)</label>
+      <input type="file" name="videoFileEn" accept="video/*">
     </fieldset>
 
     <fieldset>
       <legend>משפטי קריאה לתרומה (ברצועות הצד)</legend>
       <label>משפט אחד בכל שורה</label>
       <textarea name="phrases" id="f_phrases" style="min-height:140px;"></textarea>
+
+      <label>Phrases (English) — one per line</label>
+      <textarea name="phrasesEn" id="f_phrasesEn" style="min-height:140px;" dir="ltr" placeholder="e.g.&#10;Help Elisheva stand on her feet"></textarea>
+      <div class="hint">אם ריק, ברצועת הצד באנגלית יוצגו המשפטים העבריים כגיבוי.</div>
     </fieldset>
 
     <fieldset>
@@ -151,6 +177,10 @@
       <label>שורה אחת לכל תרומה, בפורמט: שם, סכום</label>
       <textarea name="recentDonations" id="f_recentDonations" placeholder="לדוגמה:&#10;דנה כהן, 100&#10;משפחת לוי, 250"></textarea>
       <div class="hint">השורה הראשונה תוצג ראשונה בעמוד. אם אין תרומות, הסקשן לא יוצג בכלל.</div>
+
+      <label>Recent donations (English) — one per line, format: Name, Amount</label>
+      <textarea name="recentDonationsEn" id="f_recentDonationsEn" dir="ltr" placeholder="e.g.&#10;Dana C., 100&#10;Levi family, 250"></textarea>
+      <div class="hint">רשימה נפרדת לגרסה האנגלית. אם ריק, תוצג הרשימה העברית כגיבוי.</div>
     </fieldset>
 
     <fieldset>
@@ -158,6 +188,10 @@
       <label>שורה אחת לכל עדכון, בפורמט: כותרת | תוכן</label>
       <textarea name="updates" id="f_updates" style="min-height:140px;" placeholder="לדוגמה:&#10;שבוע שני | תודה לכולם! כבר נאספו 12,000 ש״ח בזכותכם&#10;התחלנו! | פתחנו את הקמפיין הזה, תודה שאתם איתי"></textarea>
       <div class="hint">השורה הראשונה תוצג ראשונה (העדכון החדש ביותר). אם ריק, הסקשן לא יוצג בכלל.</div>
+
+      <label>Updates (English) — same order as above, format: Title | Text</label>
+      <textarea name="updatesEn" id="f_updatesEn" style="min-height:140px;" dir="ltr" placeholder="e.g.&#10;Week two | Thank you all! We've already raised 12,000 NIS"></textarea>
+      <div class="hint">חובה לשמור על אותו סדר שורות כמו ברשימה העברית למעלה (שורה 1 מתורגמת לשורה 1 וכו'). שורה שתישאר ריקה תוצג בעברית כגיבוי.</div>
     </fieldset>
 
     <fieldset>
@@ -203,6 +237,12 @@
         <div><label>סניף</label><input type="text" name="bankBranch" id="f_bankBranch" placeholder="לדוגמה: 123"></div>
         <div><label>מספר חשבון</label><input type="text" name="bankAccount" id="f_bankAccount" placeholder="לדוגמה: 456789"></div>
       </div>
+
+      <label>Bank name (English, optional)</label>
+      <input type="text" name="bankNameEn" id="f_bankNameEn" dir="ltr" style="text-align:left;" placeholder="e.g. Bank Hapoalim">
+      <label>Branch (English, optional)</label>
+      <input type="text" name="bankBranchEn" id="f_bankBranchEn" dir="ltr" style="text-align:left;" placeholder="e.g. 123">
+      <div class="hint">מספר החשבון נשאר אותו הדבר בשתי השפות. אם ריק, יוצג שם הבנק/הסניף העברי כגיבוי.</div>
     </fieldset>
 
     <fieldset>
@@ -238,6 +278,8 @@
         <div class="lib-panel" id="libpanel_${slot}"></div>
         <label>כיתוב לתמונה</label>
         <input type="text" name="${slot}Caption" id="f_${slot}Caption">
+        <label>Caption (English)</label>
+        <input type="text" name="${slot}CaptionEn" id="f_${slot}CaptionEn" dir="ltr" style="text-align:left;">
       </div>`;
   }
   document.getElementById('galleryFields').innerHTML = [1,2,3,4,5,6].map(galleryFieldHtml).join('');
@@ -249,13 +291,24 @@
     document.getElementById('f_deviceNote').value = data.story.deviceNote;
     document.getElementById('f_quote').value = data.story.quote;
     document.getElementById('f_quoteCite').value = data.story.quoteCite;
+    document.getElementById('f_paragraphEn').value = data.story.paragraphEn || '';
+    document.getElementById('f_deviceNoteEn').value = data.story.deviceNoteEn || '';
+    document.getElementById('f_quoteEn').value = data.story.quoteEn || '';
+    document.getElementById('f_quoteCiteEn').value = data.story.quoteCiteEn || '';
     document.getElementById('f_videoType').value = data.video.type;
     document.getElementById('f_youtubeId').value = data.video.youtubeId;
+    document.getElementById('f_videoTypeEn').value = (data.videoEn || {}).type || 'none';
+    document.getElementById('f_youtubeIdEn').value = (data.videoEn || {}).youtubeId || '';
     document.getElementById('f_phrases').value = data.phrases.join('\n');
+    document.getElementById('f_phrasesEn').value = (data.phrasesEn || []).join('\n');
     document.getElementById('f_recentDonations').value = (data.recentDonations || [])
+      .map(d => d.name + ', ' + d.amount).join('\n');
+    document.getElementById('f_recentDonationsEn').value = (data.recentDonationsEn || [])
       .map(d => d.name + ', ' + d.amount).join('\n');
     document.getElementById('f_updates').value = (data.updates || [])
       .map(u => u.title + ' | ' + u.text).join('\n');
+    document.getElementById('f_updatesEn').value = (data.updates || [])
+      .map(u => (u.titleEn || '') + ' | ' + (u.textEn || '')).join('\n');
     document.getElementById('f_bit').value = data.donate.bit;
     document.getElementById('f_paybox').value = data.donate.paybox;
     document.getElementById('f_bitLink').value = data.donate.bitLink || '';
@@ -264,6 +317,8 @@
     document.getElementById('f_bankName').value = data.donate.bankName;
     document.getElementById('f_bankBranch').value = data.donate.bankBranch;
     document.getElementById('f_bankAccount').value = data.donate.bankAccount;
+    document.getElementById('f_bankNameEn').value = data.donate.bankNameEn || '';
+    document.getElementById('f_bankBranchEn').value = data.donate.bankBranchEn || '';
     if (data.donate.bitQr) {
       const p = document.getElementById('preview_bitQr');
       p.src = data.donate.bitQr; p.style.display = 'block';
@@ -283,6 +338,7 @@
     data.gallery.forEach((item, idx) => {
       const i = idx + 1;
       document.getElementById('f_gallery' + i + 'Caption').value = item.caption || '';
+      document.getElementById('f_gallery' + i + 'CaptionEn').value = item.captionEn || '';
       if (item.file) {
         const p = document.getElementById('preview_gallery' + i);
         p.src = item.file; p.style.display = 'block';
