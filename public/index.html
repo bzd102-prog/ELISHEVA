@@ -277,13 +277,24 @@ __OG_IMAGE_TAGS__
   .update-item.update-teal .update-title{ color: var(--teal); }
   .update-text{ font-size: 15px; color: var(--ink); line-height: 1.6; }
 
-  .donations-feed{ position:relative; max-width:380px; min-height:72px; margin:0 auto; }
-  .donation-row{
-    position:absolute; inset:0; display:flex; align-items:center; gap:12px; background: var(--paper-raised);
-    border:1px solid var(--mist); border-radius:12px; padding:14px 18px; box-shadow: 0 4px 12px var(--shadow);
-    opacity:0; transition: opacity 0.5s ease;
+  .donations-feed{
+    position:relative; max-width:380px; height:400px; margin:0 auto; overflow:hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
   }
-  .donation-row.active{ opacity:1; }
+  .donations-track{
+    display:flex; flex-direction:column; gap:12px;
+    animation-name: donationsScroll; animation-timing-function: linear; animation-iteration-count: infinite;
+  }
+  .donation-row{
+    flex: none; display:flex; align-items:center; gap:12px; background: var(--paper-raised);
+    border:1px solid var(--mist); border-radius:12px; padding:14px 18px; box-shadow: 0 4px 12px var(--shadow);
+  }
+  @keyframes donationsScroll{
+    from{ transform: translateY(-50%); }
+    to{ transform: translateY(0%); }
+  }
+  @media (prefers-reduced-motion: reduce){ .donations-track{ animation: none; } }
   .donation-avatar{
     width:34px; height:34px; border-radius:50%; flex: none;
     background: color-mix(in srgb, var(--clay) 16%, transparent); color: var(--clay-strong);
@@ -960,17 +971,23 @@ __OG_IMAGE_TAGS__
       : data.recentDonations;
     if (donationsForLang && donationsForLang.length > 0) {
       const feed = document.getElementById('donationsFeed');
-      feed.innerHTML = donationsForLang.map((d, i) => {
+      const rowHtml = donationsForLang.map((d) => {
         const name = escapeHtml(d.name);
         const initial = escapeHtml((d.name || '').trim().charAt(0) || '♥');
         const amount = d.amount ? '₪' + escapeHtml(String(d.amount)) : '';
-        return '<div class="donation-row slide' + (i === 0 ? ' active' : '') + '">' +
+        return '<div class="donation-row">' +
           '<span class="donation-avatar" aria-hidden="true">' + initial + '</span>' +
           '<span class="donation-name">' + name + '</span>' +
           '<span class="donation-amount">' + amount + '</span>' +
         '</div>';
       }).join('');
-      startRotation(feed, donationsForLang.length);
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (donationsForLang.length > 1 && !reduceMotion) {
+        feed.innerHTML = '<div class="donations-track" id="donationsTrack">' + rowHtml + rowHtml + '</div>';
+        document.getElementById('donationsTrack').style.animationDuration = (donationsForLang.length * 3.5) + 's';
+      } else {
+        feed.innerHTML = '<div class="donations-track">' + rowHtml + '</div>';
+      }
       recentDonationsSection.style.display = '';
     } else {
       recentDonationsSection.style.display = 'none';
