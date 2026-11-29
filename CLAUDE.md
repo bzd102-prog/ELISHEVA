@@ -18,6 +18,14 @@ Any change to the look or feel of the site goes through these skills:
 
 Sources (vendored, keep their LICENSE files): Impeccable (pbakaus/impeccable, Apache-2.0), Taste Skill (Leonxlnx/taste-skill, MIT), Emil Kowalski's skills (emilkowalski/skill, MIT).
 
+## Visual check with Playwright
+
+Playwright is how changes get verified — never ship a visual change without looking at it.
+
+- `npm install` once, then `npm run shots` starts the server and saves full-page screenshots of `/` and `/en` at 390, 820 and 1440px to `shots/` (gitignored). It also reports console errors and horizontal overflow, and exits non-zero if it finds any.
+- Against a running or deployed site: `npm run shots -- https://example.com`.
+- Look at the screenshots (Read the PNGs) before calling a visual change done, especially the 390px ones.
+
 ## House rules
 
 - Hebrew is the primary language: `dir="rtl"`, use logical CSS properties (`margin-inline-start`, `inset-inline-end`), and check that every change also works on the `/en` LTR page.

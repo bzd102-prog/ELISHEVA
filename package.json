@@ -5,7 +5,8 @@
   "description": "עמוד תרומות לאלישבע עם פאנל ניהול",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "shots": "node scripts/shots.js"
   },
   "dependencies": {
     "cloudinary": "^2.5.1",
