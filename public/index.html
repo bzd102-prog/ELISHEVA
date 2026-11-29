@@ -459,6 +459,8 @@ __OG_IMAGE_TAGS__
   .side-phrase .slide{
     grid-area: 1 / 1; display: flex; align-items: center; justify-content: center;
     opacity: 0; transition: opacity 0.5s ease; padding: 10px 14px;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    will-change: opacity; text-rendering: optimizeLegibility;
   }
   .side-phrase .slide.active{ opacity: 1; }
 
@@ -901,7 +903,8 @@ __OG_IMAGE_TAGS__
     if (vid && vid.type === 'youtube' && vid.youtubeId) {
       videoFrame.innerHTML = '<iframe src="https://www.youtube.com/embed/' + vid.youtubeId + '" title="' + escapeHtml(t(lang, 'videoIframeTitle')) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
     } else if (vid && vid.type === 'file' && vid.file) {
-      videoFrame.innerHTML = '<video src="' + vid.file + '" controls></video>';
+      const posterAttr = storyPhotoSrc ? (' poster="' + storyPhotoSrc + '"') : '';
+      videoFrame.innerHTML = '<video src="' + vid.file + '"' + posterAttr + ' controls></video>';
     } else {
       videoFrame.innerHTML = videoPlaceholderHtml(lang);
     }
