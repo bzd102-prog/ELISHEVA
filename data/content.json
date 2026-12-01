@@ -47,7 +47,9 @@
     "bankBranch": "",
     "bankAccount": "",
     "bankNameEn": "",
-    "bankBranchEn": ""
+    "bankBranchEn": "",
+    "beneficiaryName": "",
+    "beneficiaryNameEn": ""
   },
   "contact": {
     "phone": "",

@@ -57,6 +57,8 @@ function readContent() {
   if (content.donate.creditCardLink === undefined) content.donate.creditCardLink = '';
   if (content.donate.bankNameEn === undefined) content.donate.bankNameEn = '';
   if (content.donate.bankBranchEn === undefined) content.donate.bankBranchEn = '';
+  if (content.donate.beneficiaryName === undefined) content.donate.beneficiaryName = '';
+  if (content.donate.beneficiaryNameEn === undefined) content.donate.beneficiaryNameEn = '';
   return content;
 }
 
@@ -403,6 +405,8 @@ app.post('/admin/save', requireAuth, uploadFields, async (req, res) => {
     content.donate.bankAccount = body.bankAccount || '';
     content.donate.bankNameEn = body.bankNameEn || '';
     content.donate.bankBranchEn = body.bankBranchEn || '';
+    content.donate.beneficiaryName = body.beneficiaryName || '';
+    content.donate.beneficiaryNameEn = body.beneficiaryNameEn || '';
 
     content.contact = content.contact || {};
     content.contact.phone = body.contactPhone || '';

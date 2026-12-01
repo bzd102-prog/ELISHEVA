@@ -231,6 +231,11 @@
         </div>
       </div>
 
+      <label>שם המוטב (בעל החשבון)</label>
+      <input type="text" name="beneficiaryName" id="f_beneficiaryName" placeholder="לדוגמה: אלישבע דייוויס">
+      <label>Beneficiary name (English, optional)</label>
+      <input type="text" name="beneficiaryNameEn" id="f_beneficiaryNameEn" dir="ltr" style="text-align:left;" placeholder="e.g. Elisheva Davis">
+
       <label>בנק</label>
       <input type="text" name="bankName" id="f_bankName" placeholder="לדוגמה: בנק הפועלים">
       <div class="row">
@@ -319,6 +324,8 @@
     document.getElementById('f_bankAccount').value = data.donate.bankAccount;
     document.getElementById('f_bankNameEn').value = data.donate.bankNameEn || '';
     document.getElementById('f_bankBranchEn').value = data.donate.bankBranchEn || '';
+    document.getElementById('f_beneficiaryName').value = data.donate.beneficiaryName || '';
+    document.getElementById('f_beneficiaryNameEn').value = data.donate.beneficiaryNameEn || '';
     if (data.donate.bitQr) {
       const p = document.getElementById('preview_bitQr');
       p.src = data.donate.bitQr; p.style.display = 'block';
