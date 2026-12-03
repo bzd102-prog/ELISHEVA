@@ -630,6 +630,13 @@ __OG_IMAGE_TAGS__
           <p class="note" data-i18n="creditNote">כרטיס אשראי, Apple Pay ועוד</p>
         </div>
 
+        <div class="donate-card" id="paypalCard" style="display:none;">
+          <div class="badge" data-i18n="paypalBadge">PP</div>
+          <h3 data-i18n="paypalTitle">פייפאל</h3>
+          <a id="paypalLinkBtn" class="join-group-btn" href="#" target="_blank" rel="noopener" data-i18n="paypalBtn">תרומה דרך פייפאל</a>
+          <p class="note" data-i18n="paypalNote">לתרומה בינלאומית באשראי דרך PayPal</p>
+        </div>
+
       </div>
     </div>
   </section>
@@ -698,6 +705,10 @@ __OG_IMAGE_TAGS__
       creditTitle: 'אמצעי תשלום נוספים',
       creditBtn: 'תרומה באשראי ואמצעים נוספים',
       creditNote: 'כרטיס אשראי, Apple Pay ועוד',
+      paypalBadge: 'PP',
+      paypalTitle: 'פייפאל',
+      paypalBtn: 'תרומה דרך פייפאל',
+      paypalNote: 'לתרומה בינלאומית באשראי דרך PayPal',
       contactQuestion: 'יש לכם שאלות? פנו אלינו',
       footerThanks: 'תודה על כל תרומה ועל כל תפילה',
       footerLine2: 'כל שקל מקרב את אלישבע צעד אחד נוסף לעצמאות',
@@ -749,6 +760,10 @@ __OG_IMAGE_TAGS__
       creditTitle: 'Other Payment Methods',
       creditBtn: 'Donate by credit card & more',
       creditNote: 'Credit card, Apple Pay & more',
+      paypalBadge: 'PP',
+      paypalTitle: 'PayPal',
+      paypalBtn: 'Donate via PayPal',
+      paypalNote: 'International card donations via PayPal',
       contactQuestion: 'Have questions? Reach out to us',
       footerThanks: 'Thank you for every donation and every prayer',
       footerLine2: 'Every shekel brings Elisheva one step closer to independence',
@@ -1036,6 +1051,15 @@ __OG_IMAGE_TAGS__
     if (data.donate.creditCardLink) {
       document.getElementById('creditCardLinkBtn').href = data.donate.creditCardLink;
       document.getElementById('creditCardCard').style.display = 'block';
+    } else {
+      document.getElementById('creditCardCard').style.display = 'none';
+    }
+
+    if (data.donate.paypalLink) {
+      document.getElementById('paypalLinkBtn').href = data.donate.paypalLink;
+      document.getElementById('paypalCard').style.display = 'block';
+    } else {
+      document.getElementById('paypalCard').style.display = 'none';
     }
 
     const photoLeft = document.getElementById('sidePhotoLeft');
